@@ -1,50 +1,105 @@
-# Welcome to your Expo app 👋
+# My Pocket Coach
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**A cross-platform mobile fitness tracker** for serious athletes who want full control over their training structure and long-term progress.
 
-## Get started
+📱 **Platforms:** iOS & Android (Expo)
 
-1. Install dependencies
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/ee9fe1bf-04fa-4cfc-a82b-b4e1c47b2a3f" />
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## ✨ Features
 
-   ```bash
-   npx expo start
-   ```
+### Periodization
+- A complete **periodization system**: create and manage plans with phases
+- **Assign phases** to training programs and track progression across cycles
+- Example: **Wave Periodization** in three stages (Light Phase → Medium Phase → Working Weight), each tied to a % of 1RM
 
-In the output, you'll find options to open the app in a
+### Programs & Workouts
+- Full **CRUD for programs, exercises and supersets**
+- Log sets with weight and reps, with a built-in **workout timer**
+- **Training templates** to reuse common program structures, so a new cycle doesn't start from scratch
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Planning
+- **Calendar** for planning upcoming workouts
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### AI Coach
+- An **AI layer** analyzes periodization data and **predicts optimal weight and rep targets** for upcoming sessions based on the user's progression curve
 
-## Get a fresh project
+### Accounts
+- Full **authentication flow** with **JWT-based session management**
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
+## 🛠 Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Mobile** | React Native, Expo, TypeScript |
+| **Navigation** | Expo Router, React Navigation |
+| **Data fetching** | TanStack Query, Axios |
+| **Backend** | Node.js, Express.js |
+| **Database** | MongoDB, Mongoose |
+| **Auth** | JSON Web Token (JWT) |
+| **Builds** | EAS (Expo Application Services) |
+
+---
+
+## 🧱 Architecture
+
+```
+React Native app (Expo + Expo Router)
+        │  TanStack Query + Axios
+        ▼
+  REST API (Express) ──▶ MongoDB (Mongoose)
+        │
+        ├──▶ JWT auth & sessions
+        └──▶ AI prediction layer (weight & rep targets)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- **TanStack Query**: server state, caching and background refetching
+- **MongoDB**: users, programs, exercises, supersets, templates and periodization plans
+- **AI layer**: reads periodization history and suggests targets for upcoming sessions
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🚀 Getting Started
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+# clone the repo
+git clone https://github.com/xlaoru/my-pocket-coach.git
+cd my-pocket-coach
 
-## Join the community
+# install dependencies
+npm install
 
-Join our community of developers creating universal apps.
+# start the Expo dev server
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Then open the app in **Expo Go**, or run it on an iOS simulator or Android emulator.
+
+### Backend
+
+```bash
+[cd server && npm install && npm run dev]
+```
+
+### Environment variables
+
+Create a `.env` file:
+
+```env
+[EXPO_PUBLIC_API_URL=...]
+[MONGODB_URI=...]
+[JWT_SECRET=...]
+[AI_API_KEY=...]
+```
+
+---
+
+## 👤 Author
+
+**Illia Sokolov**, Full-Stack & Mobile Developer
+
+[GitHub](https://github.com/xlaoru) · [LinkedIn](https://linkedin.com/in/illia-sokolov-423545248) · [sia212007@gmail.com](mailto:sia212007@gmail.com)
